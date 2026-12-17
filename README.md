@@ -21,9 +21,11 @@ yilu/
 ## 直链加速说明
 
 - 页面 HTML 由 **GitHub Pages** 托管，作为网页入口。
-- 三张背景图通过 **jsDelivr CDN** 拉取本仓库 `main` 分支：
+- 三张背景图优先走 **jsDelivr CDN** 拉取本仓库 `main` 分支：
   `https://cdn.jsdelivr.net/gh/wwsunshine/yilu@main/assets/<图片>`
-- 说明：jsDelivr 对 `.html` 会强制返回 `text/plain`，因此只作为静态资源 CDN，网页入口仍走 Pages 直链。
+- 加载逻辑带 **回退链**：CDN 失败时自动改走本站相对路径（Pages 同目录 `assets/`），避免冷缓存裂图。
+- 加速前缀集中在每页脚本里的一行 `const CDN='...'`，需要切换到其他代理镜像（如 `https://gh-proxy.com/https://raw.githubusercontent.com/wwsunshine/yilu/main/`）时，只改这一处即可。
+- 说明：jsDelivr 对 `.html` 会强制返回 `text/plain`，因此只作为静态资源 CDN，网页入口仍走 Pages 直链；gh 路径在冷缓存时可能回跳 `raw.githubusercontent.com`，预热后由边缘缓存提供。
 
 ## 来源与署名
 
