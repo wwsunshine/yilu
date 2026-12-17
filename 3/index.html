@@ -288,7 +288,6 @@ noscript{position:absolute;z-index:6;padding:20px}
 /* 一路有你 · 冬夜. All time and layout calculations are independent of browser storage. */
 (function (root) {
   'use strict';
-  const CDN='https://cdn.jsdelivr.net/gh/wwsunshine/yilu@main/';
   const clamp = (n, a, b) => Math.max(a,Math.min(b,n));
   const dateshift=8*3600000;
   const night = t => { const d = new Date(t+dateshift); return d.getUTCMonth()===0 || (d.getUTCMonth()===11 && d.getUTCDate()>=26) ? 'n' : 'x' };
@@ -2004,6 +2003,7 @@ noscript{position:absolute;z-index:6;padding:20px}
    g.quadraticCurveTo(-.048*d,.08*d,-.76*d,0);g.quadraticCurveTo(-.048*d,-.08*d,0,-d);
    g.fill();g.restore();
  }
+  const CDN='https://cdn.jsdelivr.net/gh/wwsunshine/yilu@main/';
  function asset(url){
    return new Promise((resolve)=>{
      const rel=url.replace(/^\.\.?\//,'');
