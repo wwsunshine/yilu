@@ -719,7 +719,7 @@ noscript{position:absolute;z-index:6;padding:20px}
    g.quadraticCurveTo(-.048*d,.08*d,-.76*d,0);g.quadraticCurveTo(-.048*d,-.08*d,0,-d);
    g.fill();g.restore();
  }
- const CDN='https://cdn.jsdelivr.net/gh/wwsunshine/yilu@main/';const P='';function cdnUrl(u){if(!u||/^(https?:|data:|blob:)/i.test(u))return u;let p=u.replace(/^\.\//,'');if(p.startsWith('../'))p=p.slice(3);else if(P)p=P+p;return CDN+p;}
+ const CDN='';const P='';function cdnUrl(u){if(!u||/^(https?:|data:|blob:)/i.test(u))return u;let p=u.replace(/^\.\//,'');if(p.startsWith('../'))p=p.slice(3);else if(P)p=P+p;return CDN+p;}
 function asset(url){
    return new Promise((resolve)=>{
      if(!url){resolve(null);return}
