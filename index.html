@@ -719,15 +719,15 @@ noscript{position:absolute;z-index:6;padding:20px}
    g.quadraticCurveTo(-.048*d,.08*d,-.76*d,0);g.quadraticCurveTo(-.048*d,-.08*d,0,-d);
    g.fill();g.restore();
  }
-  const CDN='https://cdn.jsdelivr.net/gh/wwsunshine/yilu@main/';
- function asset(url){
+ const CDN='https://cdn.jsdelivr.net/gh/wwsunshine/yilu@main/';const P='';function cdnUrl(u){if(!u||/^(https?:|data:|blob:)/i.test(u))return u;let p=u.replace(/^\.\//,'');if(p.startsWith('../'))p=p.slice(3);else if(P)p=P+p;return CDN+p;}
+function asset(url){
    return new Promise((resolve)=>{
-     const rel=url.replace(/^\.\.?\//,'');
-     const cands=[CDN+rel,url];
-     let k=0;const img=new Image();
+     if(!url){resolve(null);return}
+     const rel=url,cdn=cdnUrl(url);
+     const img=new Image();
+     const step=t=>{img.onerror=()=>{t===cdn?step(rel):resolve(null)};img.src=t};
      img.onload=()=>resolve(img);
-     img.onerror=()=>{if(++k<cands.length)img.src=cands[k];else resolve(null);};
-     img.src=cands[0];
+     step(cdn);
    });
  }
  function backdrop(g,f,picture,opts,p){

@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#050f17">
+<link rel="icon" href="data:,">
+<title>一路有你 · 双屏联动</title>
+<script>
+ if(new URLSearchParams(location.search).get('clean')==='1'||document.querySelector('meta[name="winter-clean"]'))document.documentElement.classList.add('immersive');
+</script>
+<style>
+ *{box-sizing:border-box}html,body{margin:0;min-height:100%;color-scheme:dark}
+ body{font:normal clamp(14px,1.14vw,20px)/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;display:grid;place-items:center;min-height:100vh;min-height:100svh;color:#e2eef5;background:radial-gradient(ellipse at 50% 45%,#123344,#050e18 69%,#040c14)}
+ main{width:96vw;padding:2.4vh 0 3vh}
+ header,footer,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:1em}
+ header{padding:0 1.1vw 1.5em}h1{font-size:1.18em;font-weight:500;letter-spacing:.13em;margin:0}
+ .row{gap:.6em;font-size:.93em;color:#b0c7d3}
+ #light{height:.54em;width:.54em;background:#f3c483;border-radius:50%;box-shadow:0 0 12px #ffbc5b85}
+ .synced #light{background:#b0f8de;box-shadow:0 0 12px #aeffdaa6}
+ .panes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(5px,.46vw,12px);border-radius:1.2vw;background:#020507;padding:clamp(4px,.46vw,11px);box-shadow:0 1px #fff3,inset 0 1px #a4d7e650,0 24px 65px #0007}
+ iframe{aspect-ratio:16/9;width:100%;border:none;display:block;border-radius:.72vw;background:#061620}
+ .legend{display:flex;justify-content:space-between;color:#91afbd;padding:.91em .65vw 0;font-size:.86em;letter-spacing:.116em}
+ footer{justify-content:center;flex-wrap:wrap;padding:2.2em .7vw .6em}
+ nav{gap:.21em;padding:.24em;border-radius:3em;border:1px solid #d4f0ff22;background:#0f202d}
+ button,a{font:inherit;text-decoration:none;letter-spacing:.03em;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;color:inherit;background:none;border:none;white-space:nowrap;padding:.68em 1.24em;border-radius:3em;min-height:44px}
+ button:hover{background:#ffffff0f}button[aria-pressed=true],#trigger{background:#c0f2df;color:#0a2a24;font-weight:550}
+ #trigger{padding:.87em 1.46em;gap:.44em}
+ #trigger:disabled,button:disabled{opacity:.43;cursor:default}
+ #trigger svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;width:1.26em;height:1.26em}
+ .hint{text-align:center;color:#a2bcc7;font-size:.93em;margin:.72em 0 0}
+ .hint button{color:#bde9da;text-decoration:underline;text-underline-offset:.3em;padding:0 .5em}
+ [hidden]{display:none!important}
+ header{gap:.45em .84em;padding:.2em .54vw 1.06em;flex-wrap:wrap}
+ header nav{font-size:.9em}
+ header nav button{min-height:37px;padding:.54em 1.05em}
+ header .row{min-width:8em;justify-content:flex-end}
+ h1{letter-spacing:.085em}
+ .panes{position:relative}
+ #sleeping{position:absolute;right:.48%;top:1.55%;height:96.9%;width:49.28%;border-radius:.63vw;background:radial-gradient(ellipse at 50% 40%,#132f40,#081824 72%);place-content:center;text-align:center;display:grid;color:#b3cdda;gap:.45em}
+ #sleeping strong{font-size:2.6em;line-height:1;font-weight:300;font-variant-numeric:tabular-nums;color:#e6f3ee}
+ #sleeping span{letter-spacing:.12em;font-size:.93em}
+ .legend{gap:2%;padding:.79em .5vw 0;letter-spacing:.063em}
+ .legend>div{width:49%;display:flex;gap:1.15em;align-items:center}
+ .legend>div:last-child{flex-direction:row-reverse}
+ .legend b{font-weight:400;color:#bed4df}
+ .legend span{color:#9fbcc9;font-variant-numeric:tabular-nums;font-size:.969em;letter-spacing:.027em}
+ .legend i{height:2px;flex:1;overflow:hidden;background:#ffffff10;border-radius:4px}
+ .legend i:after{content:"";display:block;width:100%;height:100%;background:linear-gradient(90deg,#96cabd,#ebdfbc);transform-origin:left;transform:scaleX(var(--q,0))}
+ #late,#reload,#pairStar{gap:.5em;min-height:3.25em;background:#17353e;color:#d6f8ef}
+ #pairStar svg{height:1.25em;width:1.25em;fill:#ffe7ad}
+ #late svg,#reload svg{width:1.18em;height:1.18em;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+ #late{background:#baecd9;color:#0a322b;font-weight:500}
+ #reload:hover,#pairStar:hover{background:#22454d}
+ #trigger:hover:not(:disabled),#late:hover{background:#d3f7e9}
+ #trigger:disabled,#late:disabled,#reload:disabled{opacity:.48}
+ #lab{display:flex;align-items:center;gap:.74em;justify-content:center}
+ button:focus-visible{outline:2px solid #f6e7be;outline-offset:3px}
+ footer{padding-top:1.55em;gap:.85em}
+ .hint{margin:.49em auto 0;line-height:1.52}
+ .hint button{min-height:32px}
+ #quickRestore{padding:.31em .77em;font-size:.92em;background:#134139;color:#d9f7e8}
+ @media(min-width:901px){main{width:min(96vw,calc((100svh - clamp(226px,18.5vw,325px))*3.46))}}
+ @media(min-aspect-ratio:2/1) and (min-height:541px){
+    body{font-size:clamp(14px,2.3vh,19px)}
+    main{width:min(96vw,calc((100svh - 226px)*3.41));padding:.45em 0 .61em}
+    header{padding-bottom:.59em}footer{padding:.73em .4em .2em}
+    #late,#reload,#trigger,#pairStar{min-height:44px;padding-block:.56em}.legend{padding-top:.52em}
+    .hint{margin:0;font-size:.9em}nav button{padding-block:.46em}
+ }
+ @media(min-aspect-ratio:2/1) and (min-height:541px) and (max-height:770px){main{width:min(96vw,calc((100svh - 162px)*3.41))}.hint{display:none}}
+ @media(max-width:1100px){footer{gap:.62em}footer button{padding-inline:.98em}#lab{gap:.61em}}
+ @media(max-width:946px){header{padding:.3em .65em .87em}#trigger,#pairStar,#late,#reload{padding-inline:.83em}footer{padding-top:1em}footer button{padding-inline:.72em}}
+ @media(max-width:870px){main{width:98vw}iframe{height:calc(49vw * .5625)}}
+ @media(max-width:740px) and (min-height:541px){
+  header{gap:1em 0;padding-bottom:1.1em}
+  header nav{order:3;margin:auto;font-size:1em}
+  header nav button{min-width:9em}
+  footer{padding:1.5em 0 .4em;gap:.63em}
+  footer nav:first-child{flex-basis:100%;max-width:355px;justify-content:center}
+  .legend i{display:none}.legend>div{justify-content:space-between;gap:.2em}.legend span{font-size:.91em}
+  .hint{max-width:32em}.row{font-size:.86em}
+  #lab{min-width:77%}#lab button{width:50%}
+ }
+ @media(max-width:540px){main{width:97vw}body{font-size:13px}nav{gap:0;padding:2px}h1{font-size:1.07em}.legend{font-size:.81em}.hint{padding:0 4vw}footer{gap:.52em}#late,#reload,#trigger,#pairStar{min-height:42px}footer nav button{padding-inline:.67em}}
+ @media(max-width:430px){#trigger svg,#pairStar svg{display:none}header{padding-inline:.43em}footer button{font-size:.959em}#pairStar,#trigger{padding-inline:.68em}.row{gap:.39em}}
+ @media(max-width:365px){header .row{min-width:0;gap:.38em}header h1{font-size:1em}#light{display:none}footer button{font-size:.93em;padding-inline:.46em}.legend b{font-size:.93em}}
+ @media(max-height:540px) and (orientation:landscape){
+  header{padding:0 .44em .28em;gap:.5em;flex-wrap:nowrap}header h1{font-size:1em}
+  header nav{font-size:12px}header nav button{min-height:29px;padding:.24em .66em}
+  header .row{width:auto;min-width:0;font-size:12px}iframe{height:auto}
+  main{padding:3px 0;width:min(97vw,calc((100svh - 102px)*3.39))}
+  footer{padding:.42em 0 0;gap:.42em;flex-wrap:nowrap}
+  button,#late,#reload,#trigger,#pairStar{min-height:36px;font-size:13px;padding:.35em .63em}
+  .legend,.hint{display:none}#lab{gap:.45em}
+ }
+ @media(max-width:740px) and (max-height:540px) and (orientation:landscape){
+  #late svg,#reload svg,#trigger svg,#pairStar svg,#light{display:none}#lab{gap:.4em}
+  button,#late,#reload,#trigger,#pairStar{padding-inline:.45em;font-size:12px;gap:0}
+  header h1{font-size:.92em;white-space:nowrap}
+ }
+ @media(max-width:540px) and (max-height:540px){header h1{display:none}}
+ .immersive body{background:#010509;overflow:hidden}
+ .immersive header,.immersive footer,.immersive .legend,.immersive .hint{display:none}
+ .immersive main{width:min(100vw,355.55vh);width:min(100vw,355.55svh);padding:0}
+ .immersive .panes{border-radius:0;padding:0;gap:clamp(2px,.25vw,6px);background:#000;box-shadow:none}
+ .immersive iframe{border-radius:0;height:auto;aspect-ratio:16/9}
+ </style></head>
+<body>
+<main>
+<header><h1>一路有你 · 双屏联动</h1><nav id="mode" aria-label="双屏连接方式"><button id="localMode" aria-pressed="true">实时联动</button><button id="clockMode" aria-pressed="false">独立时钟</button></nav><div class="row" role="status"><i id="light"></i><span id="signal">等待两屏就绪</span><button id="quickRestore" hidden>恢复左右屏</button></div></header>
+<div class="panes"><iframe id="left" name="cinema-left" title="中控屏" allow="fullscreen"></iframe><iframe id="right" name="cinema-right" title="副驾屏" allow="fullscreen"></iframe><div id="sleeping" hidden><strong id="seconds">7</strong><span>副驾即将打开</span></div></div>
+<div class="legend"><div><b>中控 · 左屏</b><i id="leftMeter"></i><span id="leftStamp"></span></div><div><b>副驾 · 右屏</b><i id="rightMeter"></i><span id="rightStamp"></span></div></div>
+<footer><nav aria-label="双屏主题">
+<button data-scene="x" aria-pressed="true">圣诞夜</button><button data-scene="n">跨年烟花</button><button data-scene="c">新车初见</button><button data-scene="b">生日快乐</button>
+</nav><nav id="lens" aria-label="演出时长"><button data-length="18" aria-pressed="true">18 秒</button><button data-length="36" aria-pressed="false">36 秒</button></nav><button id="pairStar" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 0C11 8 12 10 21 11C12 12 11 14 10 23C9 14 8 12 0 11C8 10 9 8 10 0M20 0L21 3L24 4L21 5L20 8L19 5L16 4L19 3Z"/></svg><span>送星星</span></button><button id="trigger" disabled><svg viewBox="0 0 24 24"><rect x="2.8" y="6.2" width="18.4" height="14.2" rx="3"/><path d="m8 6 1.6-2.4h4.8L16 6"/><circle cx="12" cy="13" r="3.7"/></svg><span>一起拍</span></button>
+<div id="lab" hidden><button id="late"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8.6"/><path d="M12 8v5l3 2M9 1.6h6M12 1.6v2M18.5 6.4l1.8-1.8"/></svg><span>副驾晚开 7 秒</span></button><button id="reload"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 11A8.5 8.5 0 1 0 18.8 17M20.4 4.5V11H14"/></svg>刷新副驾</button></div></footer>
+<p class="hint" id="hint"><span id="playHint">点理想同学，一起飞进星海。</span><span id="more"> 点空白处打开菜单，可在「定制」里换帽色。</span> <button id="restore">恢复左右屏</button></p>
+</main>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id),l=$('left'),r=$('right');
+ const target=location.origin,source='./';
+ const screens=[l,r],labels=[...document.querySelectorAll('[data-scene]')],seen=[null,null];
+ const lengths=[...document.querySelectorAll('[data-length]')],params=new URLSearchParams(location.search);
+ const entry=params.get('start'),valid=k=>['x','n','c','b'].includes(k);
+ let scene=valid(entry)?entry:'x',separate=params.get('mode')==='clock'||!!document.querySelector('meta[name="winter-isolated"]');
+ let filming=false,testing=false,span=18,waking=0,timer=0,edition=0;
+ const toggle=(id,on)=>$(id).setAttribute('aria-pressed',String(on));
+ function send(i,what){screens[i].contentWindow.postMessage({bus:'yilu.control',...what},target)}
+ // Only the explicit selections are common. No clock, launch command, angle
+ // or other animation state goes from this viewer into an isolated page.
+ function load(i,k=scene){
+    seen[i]=null;
+    const base=source+'?preview='+(++edition)+(separate?'&separate=1':'');
+    screens[i].src=base+'#'+k+(i?'r':'l');
+ }
+ function mode(to){
+    if(to===separate||filming||seen.some(x=>x?.edit))return;
+    stopTimer();separate=to;
+    if(seen[0]&&valid(seen[0].scene))scene=seen[0].scene;
+    load(0);load(1);refresh()
+ }
+ function progress(s,id){
+    const v=s?.progress;
+    const copy=!s?'':s.edit?'编辑中':s.asleep?'已暂停':s.film?'拍同款':v&&v.scene===s.scene?
+       (v.cue+' · '+String(Math.floor(v.q/1000)).padStart(2,'0')+' / 36 秒'):'互动中';
+    if($(id+'Stamp').textContent!==copy)$(id+'Stamp').textContent=copy;
+    $(id+'Meter').style.setProperty('--q',String((v?.q||0)/36000))
+ }
+ function diagnose(a,b){
+    if(waking)return '中控继续播放';
+    if(!a||!b)return '等待两屏就绪';
+    if(a.role!=='l'||b.role!=='r')return '请恢复左右屏';
+    if(a.scene!==b.scene)return '主题不同';
+    if(a.edit||b.edit)return '正在编辑题字';
+    if(a.style!==b.style)return '样式不同';
+    if(a.asleep||b.asleep)return '动态已暂停';
+    if(!a.ready||!b.ready)return '加载画面中';
+    if(a.film||b.film)return '独立拍摄中';
+    const x=a.progress,y=b.progress;
+    if(!x||!y||x.scene!==a.scene||y.scene!==b.scene)return '独立互动中';
+    // Compare the two most recent received frame times, including the seam.
+    const first=x.start+x.q,second=y.start+y.q;
+    if(Math.abs(first-second)>190||Date.now()-Math.min(first,second)>540)return '核对进度中';
+    return '时钟同步 · 进度一致'
+ }
+ function refresh(){
+   const [a,b]=seen,both=!!(a&&b),correct=both&&a.role==='l'&&b.role==='r';
+   const up=correct&&(separate?a.isolated&&b.isolated:a.connected&&b.connected)&&a.scene===b.scene;
+   const editing=!!(a?.edit||b?.edit);
+   const state=separate?diagnose(a,b):up?(editing?'正在编辑题字':a.film&&b.film?'双屏拍摄中':'双屏已连接'):both?'等待两屏连接':'等待两屏就绪';
+   if(state!==$('signal').textContent)$('signal').textContent=state;
+   $('quickRestore').hidden=!both||correct;
+   filming=!!(a?.film||b?.film);testing=up&&!filming&&!!(a.testing||b.testing);
+   toggle('clockMode',separate);toggle('localMode',!separate);
+   $('clockMode').disabled=$('localMode').disabled=filming||editing;
+   $('restore').disabled=$('quickRestore').disabled=editing||!!waking;
+   $('lab').hidden=!separate;$('lens').hidden=$('trigger').hidden=$('pairStar').hidden=separate;
+   $('more').hidden=separate;
+   $('reload').disabled=!!waking||editing||filming||!both;
+   $('late').disabled=editing||filming||!both&&!waking;
+   $('late').querySelector('span').textContent=waking?'立即打开副驾':'副驾晚开 7 秒';
+   $('trigger').disabled=!up||editing;
+   $('pairStar').disabled=!up||editing||filming;
+   $('pairStar').querySelector('span').textContent=testing?'退出预演':({x:a?.gifts?'礼盒起飞':'送星星',n:'一起倒数',c:'飞越新车',b:'传递心愿'})[a?.scene]||'礼盒起飞';
+   const help=separate?(waking?'副驾已关闭，中控独立播放。重新打开时会接上当前进度。':
+       '两屏独立播放。这里选一次主题，相当于在车上两屏各选一次。'):
+       filming?'拍摄中跟随剧情自动表演。':testing?'正在预演跨年倒数与烟花。':({x:a?.gifts?'点公仔，跟礼盒一起飞。':'点公仔，送星星到树顶。',n:'点公仔，陪你倒数迎新年。',c:'点公仔，亮灯后飞越车顶。',b:'点公仔送出心愿，再点它就飞回来。'})[a?.scene]||'';
+   if($('playHint').textContent!==help)$('playHint').textContent=help;
+   $('trigger').querySelector('span').textContent=filming?'结束拍摄':'一起拍';
+   for(const el of lengths)el.disabled=filming||!up;
+   document.body.classList.toggle('synced',separate?state==='时钟同步 · 进度一致':!!up);
+   for(const n of labels){
+     n.disabled=(separate?!both:!up)||editing;
+     n.setAttribute('aria-pressed',String(n.dataset.scene===(a?.scene||scene)))
+   }
+   progress(a,'left');progress(b,'right')
+ }
+ window.addEventListener('message',e=>{
+   const i=screens.findIndex(el=>el.contentWindow===e.source);
+   if(i<0||e.origin!==target||waking&&i===1)return;
+   if(e.data?.bus==='yilu.preview'){if(!separate)screens[1-i].contentWindow.postMessage(e.data,target);return}
+   if(e.data?.bus==='yilu.report'&&e.data.isolated===separate){
+      seen[i]=e.data;refresh()
+   }
+ });
+ labels.forEach(n=>n.onclick=()=>{
+    scene=n.dataset.scene;send(0,{scene});if(separate)send(1,{scene})
+ });
+ lengths.forEach(btn=>btn.onclick=()=>{
+   span=Number(btn.dataset.length);
+   lengths.forEach(el=>el.setAttribute('aria-pressed',String(btn===el)))
+ });
+ function stopTimer(){
+   clearInterval(timer);waking=timer=0;$('sleeping').hidden=true
+ }
+ function wakeRight(){
+    stopTimer();load(1);refresh()
+ }
+ $('late').onclick=()=>{
+    if(waking){wakeRight();return}
+    scene=seen[1]?.scene||scene;
+    // Unload the actual right document. The left document stays mounted.
+    waking=Date.now()+7000;seen[1]=null;r.src='about:blank';
+    $('seconds').textContent='7';$('sleeping').hidden=false;refresh();
+    timer=setInterval(()=>{
+       const s=Math.ceil((waking-Date.now())/1000);
+       if(s<=0)wakeRight();else $('seconds').textContent=String(s)
+    },110)
+ };
+ $('reload').onclick=()=>{scene=seen[1]?.scene||scene;wakeRight()};
+ $('clockMode').onclick=()=>mode(true);$('localMode').onclick=()=>mode(false);
+ $('pairStar').onclick=()=>send(0,testing?{stopClock:true}:{star:true});
+ $('trigger').onclick=()=>send(0,{take:!filming,span});
+ $('quickRestore').onclick=$('restore').onclick=()=>screens.forEach((el,i)=>send(i,{role:i?'r':'l'}));
+ window.addEventListener('keydown',e=>{if(e.key!=='Escape'||separate)return;if(filming)send(0,{take:false});else if(testing)send(0,{stopClock:true})});
+ // Opening the two displays needs no input, even without the diagnostic UI.
+ // Leave all touches in the artwork to the corresponding frame.
+ const root=document.documentElement,clean=root.classList.contains('immersive');
+ if(clean){
+    const showTools=on=>root.classList.toggle('immersive',!on);
+    document.addEventListener('click',e=>{
+       if(e.target.closest('button[data-scene]'))showTools(false);
+       else if(e.target.matches('html,body,main,.panes'))showTools(root.classList.contains('immersive'));
+    });
+    document.addEventListener('keydown',e=>{
+       if(e.key==='Tab')showTools(true);
+       else if(e.key==='Escape'&&!filming&&!testing)showTools(root.classList.contains('immersive'));
+    })
+ }
+ load(0);load(1);refresh()
+})();
+</script>
+</body></html>
